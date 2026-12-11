@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">STUDY SMARTER</p>
+      <h1>Student Task Manager</h1>
+      <p class="subtitle">One step at a time. Keep your studies organized.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Add a task</h2>
+      <form id="task-form">
+        <label for="task-input">What do you need to do?</label>
+        <div class="input-row">
+          <input id="task-input" type="text" maxlength="120" placeholder="e.g. Revise JavaScript" autocomplete="off" required>
+          <button type="submit">Add task</button>
+        </div>
+        <p id="form-message" class="message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="tasks-title">
+        <h2>My tasks</h2>
+        <span id="task-count" class="count">0 pending</span>
+      </div>
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter" data-filter="active" aria-pressed="false">Pending</button>
+        <button type="button" class="filter" data-filter="completed" aria-pressed="false">Completed</button>
+      </div>
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-state" class="empty-state">No tasks yet. Add your first task above!</p>
+      <button id="clear-completed" class="clear-button" type="button" hidden>Clear completed tasks</button>
+    </section>
+
+    <footer>Made for students · Tasks are saved in this browser</footer>
+  </main>
+</body>
+</html>
