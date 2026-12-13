@@ -1,0 +1,33 @@
+name: CD - Deploy to VMware Kali Linux
+
+on:
+  workflow_run:
+    workflows: ["CI - Build and Push Docker Image"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: [self-hosted, linux, x64]
+    steps:
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Pull latest image
+        run: docker pull "${{ secrets.DOCKERHUB_USERNAME }}/student-task-manager:latest"
+
+      - name: Replace running container
+        shell: bash
+        run: |
+          docker rm -f student-task-manager 2>/dev/null || true
+          docker run -d --name student-task-manager --restart unless-stopped -p 8080:80 "${{ secrets.DOCKERHUB_USERNAME }}/student-task-manager:latest"
+
+      - name: Verify deployment
+        run: |
+          docker ps --filter "name=student-task-manager"
+          curl --fail --retry 5 --retry-delay 2 http://localhost:8080/
